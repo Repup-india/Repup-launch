@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepUp India | Pre-Workout Bar Launch</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #000000 60%, #1a1a1a 100%);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    h1 {
+      font-size: 3em;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.3em;
+      color: #ff3c00;
+    }
+    h2 {
+      font-weight: 400;
+      margin-bottom: 1em;
+      color: #c7c7c7;
+    }
+    #timer {
+      display: flex;
+      gap: 20px;
+      font-size: 1.5em;
+    }
+    .time-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 60, 0, 0.4);
+    }
+    .label {
+      display: block;
+      font-size: 0.7em;
+      color: #ff3c00;
+      margin-top: 5px;
+    }
+    footer {
+      position: absolute;
+      bottom: 20px;
+      color: #777;
+      font-size: 0.9em;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      #timer { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>REPUP INDIA</h1>
+  <h2>Pre-Workout Bar Launching Soon ⚡</h2>
+
+  <div id="timer">
+    <div class="time-box">
+      <span id="days">00</span>
+      <span class="label">Days</span>
+    </div>
+    <div class="time-box">
+      <span id="hours">00</span>
+      <span class="label">Hours</span>
+    </div>
+    <div class="time-box">
+      <span id="minutes">00</span>
+      <span class="label">Minutes</span>
+    </div>
+    <div class="time-box">
+      <span id="seconds">00</span>
+      <span class="label">Seconds</span>
+    </div>
+  </div>
+
+  <footer>© 2025 RepUp India | Power Up with RepUp ⚡</footer>
+
+  <script>
+    const targetDate = new Date("January 1, 2026 00:00:00").getTime();
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = days.toString().padStart(2, "0");
+      document.getElementById("hours").textContent = hours.toString().padStart(2, "0");
+      document.getElementById("minutes").textContent = minutes.toString().padStart(2, "0");
+      document.getElementById("seconds").textContent = seconds.toString().padStart(2, "0");
+
+      if (diff <= 0) {
+        clearInterval(timer);
+        document.body.innerHTML = `
+          <h1>REPUP INDIA</h1>
+          <h2>🔥 Officially Launched! 🔥</h2>
+          <p style="color:#ff3c00;">Power Up with RepUp India!</p>
+        `;
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
